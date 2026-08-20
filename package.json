@@ -4,16 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server/index.js",
-    "start": "node server/index.js",
+    "dev": "vercel dev",
+    "start": "vercel dev",
     "build": "node -e \"console.log('Static portfolio build ready: public/index.html')\""
   },
   "dependencies": {
-    "better-sqlite3": "^13.0.3",
-    "dotenv": "^16.6.1",
-    "express": "^5.1.0",
-    "express-rate-limit": "^7.5.1",
-    "helmet": "^8.1.0",
+    "@neondatabase/serverless": "^1.0.2",
     "nodemailer": "^7.0.5"
+  },
+  "devDependencies": {
+    "vercel": "^50.0.0"
   }
 }

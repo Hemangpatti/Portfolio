@@ -7,13 +7,13 @@ Production-oriented portfolio rebuilt from the supplied HTML, retaining its dark
 2. Install Node.js 20+.
 3. Run `npm install`.
 4. Run `npm start`.
-5. Open `http://localhost:3000`.
+5. Run `npx vercel dev` and open `http://localhost:3000`.
 
 ## Environment variables
-`PORT`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `DATABASE_PATH`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `NOTIFICATION_EMAIL`.
+`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `DATABASE_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `NOTIFICATION_EMAIL`.
 
 ## Database
-SQLite is created automatically at `data/messages.db` by default. Table: `messages(id, name, email, subject, message, createdAt, status)`.
+The serverless deployment uses Neon Postgres. The `messages` table is created automatically on first use.
 
 ## Admin
 Open `/admin`. Credentials come from environment variables. The current implementation uses a short-lived in-memory bearer session map; for multi-instance production deployment, replace this with a durable session/auth provider.
@@ -25,7 +25,7 @@ The portfolio points to `/resume/Hemang_Patti_ATS_Resume.pdf`. The supplied resu
 Edit `public/portfolioData.js`. Empty `github`, `live`, `documentation` and `image` values automatically hide those links.
 
 ## Deployment
-This project includes a Render Blueprint in `render.yaml`. Create a new Render Blueprint from the GitHub repository, then enter values for `ADMIN_USERNAME` and `ADMIN_PASSWORD`; Render generates the session secret and provisions persistent storage for SQLite automatically. The configured `starter` plan is required for the persistent disk that keeps contact messages across deploys. Add a custom domain and update the canonical URL in `public/index.html` after deployment.
+Deploy the GitHub repository to Vercel. Create a free Neon project, then add its connection string as `DATABASE_URL` in Vercel alongside `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and a long random `SESSION_SECRET`. Vercel deploys the site and API routes as serverless functions; Neon persists contact messages. Add a custom domain and update the canonical URL in `public/index.html` after deployment.
 
 ## Remaining information needed
 - ATS-optimized resume PDF
