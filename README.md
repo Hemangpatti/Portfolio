@@ -25,7 +25,7 @@ The portfolio points to `/resume/Hemang_Patti_ATS_Resume.pdf`. The supplied resu
 Edit `public/portfolioData.js`. Empty `github`, `live`, `documentation` and `image` values automatically hide those links.
 
 ## Deployment
-A simple architecture is: static/frontend + Node API on a Node-capable host, with a managed database for production. Vercel can host the frontend, but the contact/admin API should be deployed to a compatible backend service unless converted to serverless functions. Add a custom domain and update the canonical URL in `public/index.html`.
+This project includes a Render Blueprint in `render.yaml`. Create a new Render Blueprint from the GitHub repository, then enter values for `ADMIN_USERNAME` and `ADMIN_PASSWORD`; Render generates the session secret and provisions persistent storage for SQLite automatically. The configured `starter` plan is required for the persistent disk that keeps contact messages across deploys. Add a custom domain and update the canonical URL in `public/index.html` after deployment.
 
 ## Remaining information needed
 - ATS-optimized resume PDF
