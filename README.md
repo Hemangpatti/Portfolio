@@ -1,6 +1,6 @@
 # Hemang Patti Portfolio
 
-Production-oriented portfolio rebuilt from the supplied HTML, retaining its dark charcoal / amber / teal identity while adding structured data, project modals, search/filtering, analytics-lab previews, command palette, responsive navigation, accessible interactions, contact API, SQLite persistence, admin authentication and optional email notifications.
+Production-oriented portfolio retaining its dark charcoal / amber / teal identity while adding structured data, project modals, search/filtering, analytics-lab previews, command palette, responsive navigation, accessible interactions, a serverless contact API with Neon Postgres persistence, admin authentication and optional email notifications.
 
 ## Run locally
 1. Copy `.env.example` to `.env` and replace the admin credentials and session secret.
